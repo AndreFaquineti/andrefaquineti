@@ -1,9 +1,9 @@
 FROM php:8.3-apache
 
-# Instala Tailscale e socat (socat não vem na imagem base)
-RUN curl -fsSL https://tailscale.com/install.sh | sh \
+# Habilita o repositório backports e instala o socat atualizado (1.8.0+)
+RUN echo "deb http://deb.debian.org/debian bookworm-backports main" > /etc/apt/sources.list.d/backports.list \
     && apt-get update \
-    && apt-get install -y socat \
+    && apt-get install -y -t bookworm-backports socat \
     && rm -rf /var/lib/apt/lists/*
 
 # Copia o script de inicialização
