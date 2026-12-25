@@ -12,9 +12,7 @@ try {
     */
 } catch (Exception $error) {
     echo "Estamos tendo problemas. Por favor, tente novamente mais tarde.";
-    /*
     echo "Erro: " . $error->getMessage();
-    */
     exit();
 }
 ?>
