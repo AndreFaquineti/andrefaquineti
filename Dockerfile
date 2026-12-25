@@ -23,5 +23,5 @@ EXPOSE 80
 CMD ["/bin/sh", "-c", "/usr/local/bin/tailscale_start.sh & exec apache2-foreground"]
 
 RUN apt-get update && apt-get install -y socat && rm -rf /var/lib/apt/lists/*
-...
+
 EXPOSE 80
