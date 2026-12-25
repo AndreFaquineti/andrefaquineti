@@ -1,10 +1,7 @@
 FROM php:8.3-apache
 
-# Habilita o repositório backports e instala o socat atualizado (1.8.0+)
-RUN echo "deb http://deb.debian.org/debian bookworm-backports main" > /etc/apt/sources.list.d/backports.list \
-    && apt-get update \
-    && apt-get install -y -t bookworm-backports socat \
-    && rm -rf /var/lib/apt/lists/*
+# Instala Tailscale (o socat não é mais necessário)
+RUN curl -fsSL https://tailscale.com/install.sh | sh
 
 # Copia o script de inicialização
 COPY tailscale_start.sh /usr/local/bin/tailscale_start.sh
@@ -17,8 +14,7 @@ RUN docker-php-ext-install pdo pdo_mysql
 COPY src/ /var/www/html/
 WORKDIR /var/www/html
 
-# Expõe a porta HTTP do Apache
 EXPOSE 80
 
-# Inicia o Tailscale + socat em background e o Apache em foreground
+# Inicia o Tailscale (background) + Apache (foreground)
 CMD ["/bin/sh", "-c", "/usr/local/bin/tailscale_start.sh & exec apache2-foreground"]

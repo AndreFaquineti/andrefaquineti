@@ -1,21 +1,24 @@
 #!/bin/sh
 set -e
 
-# 1. Inicia o tailscaled em modo userspace com proxy SOCKS5
-tailscaled --tun=userspace-networking --socks5-server=localhost:1055 &
+# Inicia o tailscaled em modo userspace (SEM proxy SOCKS5, pois usaremos o serve)
+tailscaled --tun=userspace-networking &
 sleep 3
 
-# 2. Autentica o Tailscale (auth key vem das variáveis de ambiente do Render)
+# Autentica o Tailscale
 tailscale up --authkey="${TAILSCALE_AUTH_KEY}" --hostname=render-meu-site
 
-# 3. Espera o Tailscale ficar realmente "up" antes de seguir
-until tailscale status --json | grep -q '"BackendState":"Running"'; do
+# Espera o Tailscale ficar "Running" (com timeout de 60s para evitar loop infinito)
+for i in $(seq 1 30); do
+  if tailscale status --json 2>/dev/null | grep -q '"BackendState":"Running"'; then
+    echo "Tailscale está pronto."
+    break
+  fi
   sleep 2
 done
 
-# 4. Cria a ponte TCP local (3307) -> SOCKS5 -> MariaDB na tailnet
-socat TCP-LISTEN:3307,fork,reuseaddr \
-  SOCKS5-CONNECT:localhost:1055:100.117.221.66:3306 &
+# Expõe a porta 3307 local, encaminhando para o MariaDB na tailnet (100.117.221.66:3306)
+tailscale serve --tcp=3307 tcp://100.117.221.66:3306 &
 
-# 5. Mantém o container vivo (o Apache roda em foreground no CMD)
+# Mantém o container vivo (o Apache roda em foreground no CMD)
 wait
