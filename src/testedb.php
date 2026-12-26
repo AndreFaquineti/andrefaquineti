@@ -2,7 +2,7 @@
 // test_db.php
 header('Content-Type: text/plain');
 
-$host = '127.0.0.1';
+$host = '100.117.221.66';
 $port = 3306;
 
 // 1. Testa a conectividade TCP básica (equivalente ao nc)
@@ -22,10 +22,10 @@ $user = 'render_user';
 $pass = 'SUA_SENHA_AQUI'; // Substitua pela senha real
 $db = 'meadowdb';
 
-$conn = new mysqli($host, $user, $pass, $db, $port);
-if ($conn->connect_error) {
-    echo "FALHA na conexão MySQL: " . $conn->connect_error . "\n";
-} else {
-    echo "SUCESSO: Conexão MySQL estabelecida com sucesso!\n";
-    $conn->close();
+try {
+    $pdo = new PDO('mysql:host=100.117.221.66;port=3306;dbname=meadowdb;charset=utf8mb4', 'render_user', 'SUA_SENHA');
+    $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+    echo "Conexão PDO bem-sucedida!";
+} catch (PDOException $e) {
+    echo "Falha na conexão PDO: " . $e->getMessage();
 }
