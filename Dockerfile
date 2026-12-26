@@ -23,6 +23,4 @@ EXPOSE 80
 # 6. Inicia Tailscale + socat em background e Apache em foreground
 CMD ["/bin/sh", "-c", "/usr/local/bin/tailscale_start.sh & exec apache2-foreground"]
 
-RUN apt-get update && apt-get install -y socat && rm -rf /var/lib/apt/lists/*
-
 EXPOSE 80
