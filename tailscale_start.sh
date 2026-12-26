@@ -15,4 +15,9 @@ for i in $(seq 1 30); do
   sleep 2
 done
 
+# O socat vai escutar na porta 3306 local e encaminhar conexões
+# através do proxy SOCKS5 do Tailscale (127.0.0.1:1055) para o MySQL (100.117.221.66:3306)
+socat TCP-LISTEN:3306,fork,reuseaddr SOCKS5-CONNECT:127.0.0.1:1055:100.117.221.66:3306 &
+
 wait
+

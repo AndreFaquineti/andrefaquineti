@@ -2,7 +2,7 @@
 // test_db.php
 header('Content-Type: text/plain');
 
-$host = '100.117.221.66';
+$host = '127.0.0.1';
 $port = 3306;
 
 // 1. Testa a conectividade TCP básica (equivalente ao nc)

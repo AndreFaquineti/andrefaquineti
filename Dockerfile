@@ -5,7 +5,7 @@ RUN curl -fsSL https://tailscale.com/install.sh | sh
 
 
 # Instala o nmap/ncat
-RUN apt-get update && apt-get install -y nmap && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y socat nmap && rm -rf /var/lib/apt/lists/*
 
 # 3. Copia o script de inicialização
 COPY tailscale_start.sh /usr/local/bin/tailscale_start.sh
