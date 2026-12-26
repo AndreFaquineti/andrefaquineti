@@ -1,7 +1,7 @@
 <?php
 $db = "mysql:host=" . getenv("aiven_mysqlportifolio_host");
 $db .= ";port=" . getenv("aiven_mysqlportifolio_port");
-$db .= ";dbname=" . getenv("aiven_meadowdb_name");
+$db .= ";dbname=" . getenv("aiven_meadowdb_name") . ";charset=utf8mb4";;
 
 try {
     $connection = new PDO($db,
