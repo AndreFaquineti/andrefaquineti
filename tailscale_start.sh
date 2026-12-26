@@ -14,8 +14,8 @@ for i in $(seq 1 30); do
   sleep 2
 done
 
-# Encaminha 127.0.0.1:3306 do container -> MySQL no PC via tailnet
-SOCKS5_ADDRESS=127.0.0.1 SOCKS5_PORT=1055 \
-  socat TCP-LISTEN:3306,fork,reuseaddr SOCKS5:127.0.0.1:100.117.221.66:3306 &
+# O ncat vai escutar na porta 3306 local e encaminhar conexões
+# através do proxy SOCKS5 do Tailscale (127.0.0.1:1055) para o MySQL (100.117.221.66:3306)
+ncat --proxy-type socks5 --proxy 127.0.0.1:1055 --sh-exec "ncat 100.117.221.66 3306" -l 3306 --keep-open &
 
 wait
